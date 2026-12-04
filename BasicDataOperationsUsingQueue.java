@@ -67,13 +67,19 @@ public class BasicDataOperationsUsingQueue {
             return;
         }
 
+        long started = System.nanoTime();
         Integer headElement = valueQueue.peek();
+        PerformanceTracker.displayOperationTime(started, "peek ConcurrentLinkedQueue<Integer>");
         System.out.println("Головний елемент черги (peek): " + headElement);
 
+        started = System.nanoTime();
         headElement = valueQueue.poll();
+        PerformanceTracker.displayOperationTime(started, "poll ConcurrentLinkedQueue<Integer>");
         System.out.println("Видалений елемент черги (poll): " + headElement);
 
+        started = System.nanoTime();
         headElement = valueQueue.peek();
+        PerformanceTracker.displayOperationTime(started, "peek після poll ConcurrentLinkedQueue<Integer>");
         System.out.println("Новий головний елемент черги: " + headElement);
     }
 }

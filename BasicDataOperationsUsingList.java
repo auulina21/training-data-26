@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class BasicDataOperationsUsingList {
+    private static final String SELECTION_FILE_PREFIX = "list/Integer.selection";
     private boolean listSorted = false;
     private boolean arraySorted = false;
     private Integer valueToSearch;
@@ -43,6 +44,7 @@ public class BasicDataOperationsUsingList {
         locateMinMaxInArray();
 
         DataFileHandler.writeArrayToFile(valueList.toArray(new Integer[0]), BasicDataOperations.SORTED_FILE_PREFIX + ".list.data");
+        DataFileHandler.writeArrayToFile(valueArray, BasicDataOperations.SORTED_FILE_PREFIX + ".array.data");
     }
 
     void performArraySorting() {
@@ -182,17 +184,33 @@ public class BasicDataOperationsUsingList {
         System.out.println("масив Integer[]: вибірка даних " + phase + ". Умова: " + conditionDescription);
         String operationName = "вибірка даних: масив Integer[], " + phase + ", умова: " + conditionDescription;
         long timeStart = System.nanoTime();
-        Integer[] matches = new Integer[values.length];
-        int count = 0;
-        int inspected = 0;
-        for (Integer value : values) {
-            inspected++;
-            if (sorted && value >= threshold) break;
-            if (value < threshold) matches[count++] = value;
+        Integer[] matches;
+        int count;
+        int inspected;
+        if (sorted) {
+            long searchStart = System.nanoTime();
+            int index = Arrays.binarySearch(values, threshold);
+            int boundary = index >= 0 ? index : -index - 1;
+            while (boundary > 0 && values[boundary - 1].compareTo(threshold) >= 0) boundary--;
+            matches = Arrays.copyOfRange(values, 0, boundary);
+            count = matches.length;
+            inspected = Math.max(1, 32 - Integer.numberOfLeadingZeros(values.length));
+            // Keep the timed section limited to the search and range copy.
+            PerformanceTracker.displayOperationTime(searchStart, operationName);
+        } else {
+            long operationStart = System.nanoTime();
+            matches = new Integer[values.length];
+            count = 0;
+            inspected = 0;
+            for (Integer value : values) {
+                inspected++;
+                if (value < threshold) matches[count++] = value;
+            }
+            matches = Arrays.copyOf(matches, count);
+            PerformanceTracker.displayOperationTime(operationStart, operationName);
         }
-        PerformanceTracker.displayOperationTime(timeStart, operationName);
-        System.out.println("Переглянуто елементів: " + inspected);
-        for (int i = 0; i < count; i++) System.out.println(matches[i]);
+        System.out.println(sorted ? "Алгоритм: binarySearch і копіювання діапазону; кількість порівнянь бібліотеки не вимірюється." : "Переглянуто елементів: " + inspected);
+        DataFileHandler.writeArrayToFile(matches, SELECTION_FILE_PREFIX + ".array." + (sorted ? "after" : "before") + ".data");
         System.out.println("У масиві знайдено " + count + " входжень (повтори враховано). Умова: " + conditionDescription + ".");
         return count;
     }
@@ -203,19 +221,32 @@ public class BasicDataOperationsUsingList {
         System.out.println("Vector<Integer>: вибірка даних " + phase + ". Умова: " + conditionDescription);
         String operationName = "вибірка даних: Vector<Integer>, " + phase + ", умова: " + conditionDescription;
         long timeStart = System.nanoTime();
-        Integer[] matches = new Integer[values.size()];
-        int count = 0;
-        int inspected = 0;
-        java.util.ListIterator<Integer> cursor = values.listIterator();
-        while (cursor.hasNext()) {
-            Integer value = cursor.next();
-            inspected++;
-            if (sorted && value >= threshold) break;
-            if (value < threshold) matches[count++] = value;
+        java.util.List<Integer> matches;
+        int count;
+        int inspected;
+        if (sorted) {
+            int index = Collections.binarySearch(values, threshold);
+            int boundary = index >= 0 ? index : -index - 1;
+            while (boundary > 0 && values.get(boundary - 1).compareTo(threshold) >= 0) boundary--;
+            matches = new java.util.ArrayList<>(values.subList(0, boundary));
+            count = matches.size();
+            inspected = Math.max(1, 32 - Integer.numberOfLeadingZeros(values.size()));
+            PerformanceTracker.displayOperationTime(timeStart, operationName);
+        } else {
+            matches = new java.util.ArrayList<>(values.size());
+            int seen = 0;
+            java.util.ListIterator<Integer> cursor = values.listIterator();
+            while (cursor.hasNext()) {
+                Integer value = cursor.next();
+                seen++;
+                if (value < threshold) matches.add(value);
+            }
+            count = matches.size();
+            inspected = seen;
+            PerformanceTracker.displayOperationTime(timeStart, operationName);
         }
-        PerformanceTracker.displayOperationTime(timeStart, operationName);
-        System.out.println("Переглянуто елементів: " + inspected);
-        for (int i = 0; i < count; i++) System.out.println(matches[i]);
+        System.out.println(sorted ? "Алгоритм: binarySearch і копіювання діапазону; кількість порівнянь бібліотеки не вимірюється." : "Переглянуто елементів: " + inspected);
+        DataFileHandler.writeArrayToFile(matches.toArray(new Integer[0]), SELECTION_FILE_PREFIX + ".list." + (sorted ? "after" : "before") + ".data");
         System.out.println("У List знайдено " + count + " входжень (повтори враховано). Умова: " + conditionDescription + ".");
         return count;
     }

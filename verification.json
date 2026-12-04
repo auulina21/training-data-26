@@ -1,0 +1,182 @@
+{
+  "count": 100000,
+  "unique": 90001,
+  "duplicates": 9999,
+  "selection": 49999,
+  "zero_count": 1,
+  "search_index": 99999,
+  "data_sha256": "6b333560061466bd00494b79cc04fe42f09605bde23f8773358d8cdb6f75b85d",
+  "operations": [
+    {
+      "operation": "вибірка даних: Vector<Integer>, до сортування, умова: значення, менші за 0",
+      "ns": 9729800
+    },
+    {
+      "operation": "пошук елемента '-6986' в Vector<Integer>, до сортування",
+      "ns": 4387400
+    },
+    {
+      "operation": "визначення мінімального і максимального значення в Vector<Integer>, до сортування",
+      "ns": 10124500
+    },
+    {
+      "operation": "сортування Vector<Integer>",
+      "ns": 24511700
+    },
+    {
+      "operation": "вибірка даних: Vector<Integer>, після сортування, умова: значення, менші за 0",
+      "ns": 4177800
+    },
+    {
+      "operation": "пошук елемента '-6986' в Vector<Integer>, після сортування",
+      "ns": 13100
+    },
+    {
+      "operation": "визначення мінімального і максимального значення в Vector<Integer>, після сортування",
+      "ns": 4000
+    },
+    {
+      "operation": "вибірка даних: масив Integer[], до сортування, умова: значення, менші за 0",
+      "ns": 4723900
+    },
+    {
+      "operation": "пошук елемента '-6986' в масивi Integer[], до сортування",
+      "ns": 2606600
+    },
+    {
+      "operation": "визначення мінімального і максимального значення в масивi Integer[], до сортування",
+      "ns": 3372400
+    },
+    {
+      "operation": "сортування масиву Integer[]",
+      "ns": 55405100
+    },
+    {
+      "operation": "вибірка даних: масив Integer[], після сортування, умова: значення, менші за 0",
+      "ns": 80800
+    },
+    {
+      "operation": "пошук елемента '-6986' в масивi Integer[], після сортування",
+      "ns": 12700
+    },
+    {
+      "operation": "визначення мінімального і максимального значення в масивi Integer[], після сортування",
+      "ns": 3000
+    },
+    {
+      "operation": "пошук елемента '-6986' в LinkedHashSet<Integer>",
+      "ns": 7700
+    },
+    {
+      "operation": "визначення мінімального і максимального значення в LinkedHashSet<Integer>",
+      "ns": 2466200
+    },
+    {
+      "operation": "пошук елемента '-6986' в ConcurrentLinkedQueue<Integer>",
+      "ns": 2156900
+    },
+    {
+      "operation": "визначення мінімального і максимального значення в ConcurrentLinkedQueue<Integer>",
+      "ns": 11030200
+    },
+    {
+      "operation": "peek ConcurrentLinkedQueue<Integer>",
+      "ns": 11900
+    },
+    {
+      "operation": "poll ConcurrentLinkedQueue<Integer>",
+      "ns": 231400
+    },
+    {
+      "operation": "peek після poll ConcurrentLinkedQueue<Integer>",
+      "ns": 154300
+    }
+  ],
+  "comparisons": [
+    {
+      "base": 1,
+      "compared": 5,
+      "ratio": 2.3,
+      "faster": 5
+    },
+    {
+      "base": 2,
+      "compared": 6,
+      "ratio": 334.9,
+      "faster": 6
+    },
+    {
+      "base": 3,
+      "compared": 7,
+      "ratio": 2531.1,
+      "faster": 7
+    },
+    {
+      "base": 1,
+      "compared": 8,
+      "ratio": 2.1,
+      "faster": 8
+    },
+    {
+      "base": 2,
+      "compared": 9,
+      "ratio": 1.7,
+      "faster": 9
+    },
+    {
+      "base": 3,
+      "compared": 10,
+      "ratio": 3.0,
+      "faster": 10
+    },
+    {
+      "base": 4,
+      "compared": 11,
+      "ratio": 2.3,
+      "faster": 4
+    },
+    {
+      "base": 8,
+      "compared": 12,
+      "ratio": 58.5,
+      "faster": 12
+    },
+    {
+      "base": 9,
+      "compared": 13,
+      "ratio": 205.2,
+      "faster": 13
+    },
+    {
+      "base": 10,
+      "compared": 14,
+      "ratio": 1124.1,
+      "faster": 14
+    },
+    {
+      "base": 2,
+      "compared": 15,
+      "ratio": 569.8,
+      "faster": 15
+    },
+    {
+      "base": 3,
+      "compared": 16,
+      "ratio": 4.1,
+      "faster": 16
+    },
+    {
+      "base": 2,
+      "compared": 17,
+      "ratio": 2.0,
+      "faster": 17
+    },
+    {
+      "base": 3,
+      "compared": 18,
+      "ratio": 1.1,
+      "faster": 3
+    }
+  ],
+  "all_output_files_match_independent_counter": true
+}
